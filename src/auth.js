@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 const config = require('./config');
 
 function issueToken(user) {
-  return jwt.sign({ sub: user.id, email: user.email }, config.jwtSecret, { expiresIn: '7d' });
+  return jwt.sign({ sub: user.id, email: user.email }, config.jwtSecret, { algorithm: 'HS256', expiresIn: '7d' });
 }
 
 function requireUser(req, res, next) {
@@ -16,7 +16,7 @@ function requireUser(req, res, next) {
   }
 
   try {
-    req.user = jwt.verify(token, config.jwtSecret);
+    req.user = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] });
     return next();
   } catch (err) {
     return res.status(401).json({ error: 'your session has expired, sign in again' });
