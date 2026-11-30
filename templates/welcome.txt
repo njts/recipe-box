@@ -1,0 +1,9 @@
+Hi <%= name %>,
+
+Welcome to Recipe Box! You are on the <%= plan %> plan<% if (plan === 'free') { %>, which gives you <%= freeRecipesPerDay %> recipes a day<% } %>.
+
+Tell us what is in your fridge and we will tell you what to cook:
+<%= appUrl %>
+
+Happy cooking,
+The Recipe Box kitchen

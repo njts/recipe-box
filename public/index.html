@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Box</title>
+</head>
+<body>
+  <h1>Recipe Box</h1>
+  <form id="recipe">
+    <label>What is in your fridge? <input name="ingredients" placeholder="eggs, spinach, feta"></label>
+    <button>Cook something</button>
+  </form>
+  <pre id="out"></pre>
+  <script>
+    document.getElementById('recipe').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/recipes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('token') },
+        body: JSON.stringify({ ingredients: e.target.ingredients.value }),
+      });
+      document.getElementById('out').textContent = JSON.stringify(await res.json(), null, 2);
+    });
+  </script>
+</body>
+</html>
